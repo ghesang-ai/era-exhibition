@@ -901,6 +901,13 @@ const DEFAULT_EVENTS = [
     conv:'224%', kpi3Label:'Achievement',
     roi:'Rp 2,80 M', kpi4Label:'vs Target',
     badgeLabel:'LIVE · Snapshot Report' },
+  { id:'erafone-tangcity-2026', name:'Erafone Roadshow 2026 — Tangcity Mall',
+    dates:'s.d. 6 Des 2026', brand:'Erafone', status:'live',
+    walkin:'3.614', kpi1Label:'Unit Terjual',
+    revenue:'Rp 12,55 M',
+    conv:'251%', kpi3Label:'Achievement',
+    roi:'Rp 5,00 M', kpi4Label:'vs Target',
+    badgeLabel:'LIVE · Snapshot Report' },
 ];
 
 function loadEvents() {
@@ -1008,6 +1015,7 @@ function refreshEventCards() {
 // rather than the iBox-style daily-tracking dashboard (day strip, banner, charts…).
 const EVENT_REPORT_CARDS = {
   'erafone-citraraya-2026': 'erafone-report-card',
+  'erafone-tangcity-2026': 'erafone-tangcity-report-card',
 };
 
 // Applies an event's view to the Overview tab (title, subtitle, badge, which
