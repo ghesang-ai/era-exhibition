@@ -895,27 +895,32 @@ const DEFAULT_EVENTS = [
     walkin:2847, revenue:'Rp 1,43 M', conv:'18,4%', roi:'+75%',
     badgeLabel:'LIVE · Hari ke-7/7' },
   { id:'erafone-citraraya-2026', name:'Erafone Roadshow — Citra Raya',
-    dates:'s.d. 9 Agu 2026', brand:'Erafone', status:'live',
+    dates:'s.d. 9 Agu 2026', brand:'Erafone', status:'done',
     walkin:'1.806', kpi1Label:'Unit Terjual',
     revenue:'Rp 6,28 M',
     conv:'224%', kpi3Label:'Achievement',
     roi:'Rp 2,80 M', kpi4Label:'vs Target',
-    badgeLabel:'LIVE · Snapshot Report' },
+    badgeLabel:'SELESAI · Final Report' },
   { id:'erafone-tangcity-2026', name:'Erafone Roadshow 2026 — Tangcity Mall',
-    dates:'s.d. 6 Des 2026', brand:'Erafone', status:'live',
+    dates:'23 Nov – 6 Des 2026', brand:'Erafone', status:'done',
     walkin:'3.614', kpi1Label:'Unit Terjual',
     revenue:'Rp 12,55 M',
     conv:'251%', kpi3Label:'Achievement',
     roi:'Rp 5,00 M', kpi4Label:'vs Target',
-    badgeLabel:'LIVE · Snapshot Report' },
+    badgeLabel:'SELESAI · Final Report' },
 ];
 
 function loadEvents() {
   // Merge saved events with DEFAULT_EVENTS so new default events (e.g. Erafone)
-  // still surface for users whose localStorage predates them.
+  // still surface for users whose localStorage predates them. Default events are
+  // defined in code, so their fields always win over stale saved copies.
   let events;
   try { events = JSON.parse(localStorage.getItem(LS_EVENTS)||'null'); } catch(e) { events = null; }
   if (!events || !events.length) return DEFAULT_EVENTS;
+  events = events.map(e => {
+    const def = DEFAULT_EVENTS.find(d => d.id === e.id);
+    return def ? { ...e, ...def } : e;
+  });
   DEFAULT_EVENTS.forEach(def => {
     if (!events.some(e => e.id === def.id)) events.push(def);
   });
